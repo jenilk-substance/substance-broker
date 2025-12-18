@@ -155,6 +155,93 @@
       }
     ],
     "searchPlaceholder": "Search roles..."
+  },
+  "quotes": {
+    "title": "Quote Management",
+    "subtitle": "Manage all quotes in the system",
+    "columns": [
+      {
+        "key": "id",
+        "label": "ID",
+        "sortable": true,
+        "width": "80px"
+      },
+      {
+        "key": "quoteNumber",
+        "label": "Quote Number",
+        "sortable": true
+      },
+      {
+        "key": "businessName",
+        "label": "Business Name",
+        "sortable": true
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "sortable": true,
+        "type": "status"
+      },
+      {
+        "key": "progress",
+        "label": "Progress",
+        "sortable": true,
+        "type": "progress"
+      },
+      {
+        "key": "createdAt",
+        "label": "Created At",
+        "sortable": true,
+        "type": "date"
+      },
+      {
+        "key": "updatedAt",
+        "label": "Updated At",
+        "sortable": true,
+        "type": "date"
+      },
+      {
+        "key": "actions",
+        "label": "Actions",
+        "type": "actions",
+        "width": "150px"
+      }
+    ],
+    "actions": [
+      {
+        "label": "Edit",
+        "icon": "MdEdit",
+        "variant": "primary"
+      },
+      {
+        "label": "Delete",
+        "icon": "MdDelete",
+        "variant": "danger"
+      }
+    ],
+    "headerActions": [
+      {
+        "label": "New Quote",
+        "icon": "MdAdd",
+        "variant": "primary",
+        "path": "/quotes/create"
+      }
+    ],
+    "filters": [
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "select",
+        "options": [
+          { "value": "", "label": "All Status" },
+          { "value": "draft", "label": "Draft" },
+          { "value": "in-progress", "label": "In Progress" },
+          { "value": "completed", "label": "Completed" },
+          { "value": "submitted", "label": "Submitted" }
+        ]
+      }
+    ],
+    "searchPlaceholder": "Search quotes..."
   }
 }
 

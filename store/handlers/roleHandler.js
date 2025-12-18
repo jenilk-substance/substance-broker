@@ -42,8 +42,20 @@ export function* handleGetRoles(action) {
 
     const response = yield call(getRolesApi, action?.payload ?? {});
 
-    if (response) {
-      yield put({ type: 'SET_ROLES', payload: response });
+    // Handle response format: { success: true, data: { roles: [...] } }
+    let rolesData = null;
+    if (response && response.success && response.data) {
+      rolesData = response.data.roles || response.data;
+    } else if (response && response.roles) {
+      rolesData = response.roles;
+    } else if (Array.isArray(response)) {
+      rolesData = response;
+    } else {
+      rolesData = response;
+    }
+
+    if (rolesData) {
+      yield put({ type: 'SET_ROLES', payload: rolesData });
     }
 
     yield put({ type: HIDE_LOADER });
@@ -79,8 +91,18 @@ export function* handleCreateRole(action) {
 
     const response = yield call(createRoleApi, action?.payload ?? {});
 
-    if (response) {
-      yield put({ type: 'CREATE_ROLE_SUCCESS', payload: response });
+    // Handle response format: { success: true, data: { role: {...} } }
+    let roleData = null;
+    if (response && response.success && response.data) {
+      roleData = response.data.role || response.data;
+    } else if (response && response.role) {
+      roleData = response.role;
+    } else {
+      roleData = response;
+    }
+
+    if (roleData) {
+      yield put({ type: 'CREATE_ROLE_SUCCESS', payload: roleData });
       yield put({ type: SHOW_SUCCESS_TOAST, payload: 'Role created successfully' });
     }
 

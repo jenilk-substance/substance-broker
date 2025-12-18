@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import * as MdIcons from 'react-icons/md';
 import styles from './DataTable.module.scss';
 
-const DataTable = ({ config, data = [], onEdit, onDelete }) => {
+const DataTable = ({ config, data = [], onEdit, onDelete, onCreate }) => {
   const router = useRouter();
   const [searchTerm, setSearchTerm] = useState('');
   const [filters, setFilters] = useState({});
@@ -47,7 +47,14 @@ const DataTable = ({ config, data = [], onEdit, onDelete }) => {
         );
 
       case 'status':
-        const statusClass = value === 'active' ? 'success' : 'secondary';
+        let statusClass = 'secondary';
+        if (value === 'active' || value === 'completed' || value === 'submitted') {
+          statusClass = 'success';
+        } else if (value === 'in-progress' || value === 'draft') {
+          statusClass = 'warning';
+        } else if (value === 'inactive' || value === 'cancelled') {
+          statusClass = 'danger';
+        }
         return (
           <span className={`badge bg-${statusClass} ${styles.badge}`}>
             {value}
@@ -59,6 +66,15 @@ const DataTable = ({ config, data = [], onEdit, onDelete }) => {
 
       case 'count':
         return <span className={styles.count}>{value}</span>;
+
+      case 'progress':
+        return (
+          <div className={styles.progressBar}>
+            <div className={styles.progressFill} style={{ width: `${value}%` }}>
+              {value}%
+            </div>
+          </div>
+        );
 
       case 'actions':
         return (
@@ -115,7 +131,14 @@ const DataTable = ({ config, data = [], onEdit, onDelete }) => {
             <button
               key={index}
               className={`btn btn-${action.variant}`}
-              onClick={() => router.push(action.path)}
+              onClick={() => {
+                // If onCreate callback exists and action label is "New Quote", use callback
+                if (onCreate && action.label === 'New Quote') {
+                  onCreate();
+                } else if (action.path) {
+                  router.push(action.path);
+                }
+              }}
             >
               {getIcon(action.icon)}
               <span>{action.label}</span>

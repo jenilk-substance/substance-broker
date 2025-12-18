@@ -1,0 +1,17 @@
+@import '../../styles/variables.scss';
+
+.addressAutocomplete {
+  margin-bottom: $spacing-lg;
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.mapPreview {
+  margin-top: $spacing-md;
+  border-radius: $border-radius;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+}
+

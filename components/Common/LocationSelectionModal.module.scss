@@ -1,0 +1,196 @@
+@import '../../styles/variables.scss';
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: $spacing-lg;
+}
+
+.modalContent {
+  background: white;
+  border-radius: $border-radius-lg;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-xl;
+  border-bottom: 2px solid $border-color;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95));
+
+  h2 {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $text-primary;
+    margin: 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: $text-secondary;
+  cursor: pointer;
+  padding: $spacing-sm;
+  display: flex;
+  align-items: center;
+  border-radius: $border-radius;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: rgba($text-secondary, 0.1);
+    color: $text-primary;
+  }
+}
+
+.modalBody {
+  padding: $spacing-xl;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.locationCounter {
+  text-align: center;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $primary-color;
+  margin-bottom: $spacing-lg;
+  padding: $spacing-sm;
+  background: rgba($primary-color, 0.1);
+  border-radius: $border-radius;
+}
+
+.locationCard {
+  background: white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid $border-color;
+}
+
+.locationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-md;
+  border-bottom: 2px solid $border-color;
+}
+
+.locationTitle {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $primary-color;
+
+  svg {
+    color: $primary-color;
+  }
+}
+
+.removeButton {
+  background: none;
+  border: none;
+  color: $danger-color;
+  cursor: pointer;
+  padding: $spacing-sm;
+  display: flex;
+  align-items: center;
+  border-radius: $border-radius;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: rgba($danger-color, 0.1);
+    transform: scale(1.1);
+  }
+}
+
+.locationContent {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.addressSection {
+  width: 100%;
+}
+
+.coverageFields {
+  padding: $spacing-md;
+  background: $bg-secondary;
+  border-radius: $border-radius;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  margin-top: $spacing-md;
+}
+
+.mapPreview {
+  margin-top: $spacing-md;
+
+  h4 {
+    font-size: $font-size-base;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $spacing-sm;
+  }
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-xl;
+  border-top: 2px solid $border-color;
+  background: $bg-secondary;
+  gap: $spacing-lg;
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+}
+
+.locationNav {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $text-secondary;
+  padding: 0 $spacing-md;
+}
+
+.footerRight {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+}
+

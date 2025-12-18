@@ -1,0 +1,770 @@
+@import '../../styles/variables.scss';
+
+.quoteFormContainer {
+  padding: $spacing-xl;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+// Quote Header
+.quoteHeader {
+  background: white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-2xl;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid $border-color;
+}
+
+.quoteHeaderContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $spacing-lg;
+}
+
+.quoteHeaderLeft {
+  flex: 1;
+}
+
+.quoteTitle {
+  font-size: $font-size-3xl;
+  font-weight: 700;
+  color: $text-primary;
+  margin: 0 0 $spacing-sm 0;
+  background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.quoteSubtitle {
+  font-size: $font-size-base;
+  color: $text-secondary;
+  margin: 0;
+  line-height: 1.5;
+}
+
+// Location Tabs
+.locationTabsContainer {
+  margin-bottom: $spacing-2xl;
+  background: white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-md;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid $border-color;
+}
+
+.locationTabs {
+  display: flex;
+  gap: $spacing-md;
+  overflow-x: auto;
+  padding-bottom: $spacing-xs;
+  
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: $bg-secondary;
+    border-radius: $border-radius;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $border-color;
+    border-radius: $border-radius;
+    
+    &:hover {
+      background: $text-secondary;
+    }
+  }
+}
+
+.locationTab {
+  min-width: 280px;
+  max-width: 320px;
+  background: $bg-secondary;
+  border: 2px solid $border-color;
+  border-radius: $border-radius;
+  padding: $spacing-md;
+  cursor: pointer;
+  transition: all $transition-fast;
+  text-align: left;
+  
+  &:hover {
+    border-color: rgba($primary-color, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+  
+  &.active {
+    background: rgba($primary-color, 0.05);
+    border-color: $primary-color;
+    box-shadow: 0 4px 12px rgba($primary-color, 0.2);
+    
+    .locationTabName {
+      color: $primary-color;
+      font-weight: 600;
+    }
+  }
+}
+
+.locationTabContent {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.locationTabHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  
+  svg {
+    color: $primary-color;
+    flex-shrink: 0;
+  }
+}
+
+.locationTabName {
+  font-size: $font-size-base;
+  font-weight: 500;
+  color: $text-primary;
+  flex: 1;
+}
+
+.locationTabCheck {
+  color: $success-color;
+  flex-shrink: 0;
+}
+
+.locationTabAddress {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  margin-left: 28px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.locationTabSections {
+  display: flex;
+  gap: $spacing-xs;
+  margin-top: $spacing-xs;
+  flex-wrap: wrap;
+}
+
+.sectionBadge {
+  font-size: $font-size-xs;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius-sm;
+  font-weight: 500;
+  background: $bg-secondary;
+  color: $text-secondary;
+  border: 1px solid $border-color;
+  
+  &.active {
+    background: rgba($primary-color, 0.1);
+    color: $primary-color;
+    border-color: $primary-color;
+  }
+  
+  &.completed {
+    background: rgba($success-color, 0.1);
+    color: $success-color;
+    border-color: $success-color;
+  }
+  
+  &.pending {
+    opacity: 0.6;
+  }
+}
+
+.locationHeaderBanner {
+  background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-2xl;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  color: white;
+
+  .locationHeaderContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $spacing-lg;
+  }
+
+  .locationHeaderLeft {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    flex: 1;
+  }
+
+  .locationIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: $border-radius;
+    flex-shrink: 0;
+  }
+
+  .locationHeaderInfo {
+    flex: 1;
+  }
+
+  .locationName {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 $spacing-xs 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .locationAddress {
+    font-size: $font-size-base;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .locationDetails {
+    font-size: $font-size-sm;
+    color: rgba(255, 255, 255, 0.85);
+    margin: $spacing-xs 0 0 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+
+    strong {
+      font-weight: 600;
+      color: white;
+    }
+  }
+
+  .locationSwitcher {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+  }
+
+  .locationCounter {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.15);
+    padding: $spacing-sm $spacing-md;
+    border-radius: $border-radius;
+  }
+}
+
+.formContent {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: $spacing-2xl;
+  
+  &.fullWidth {
+    grid-template-columns: 1fr;
+  }
+  
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+    
+    .sectionsSidebar {
+      display: none;
+    }
+  }
+}
+
+.sectionsSidebar {
+  background: transparent;
+  padding: 0;
+  height: fit-content;
+  position: sticky;
+  top: $spacing-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+.currentLocationInfo {
+  padding-bottom: $spacing-lg;
+  border-bottom: 1px solid $border-color;
+}
+
+.locationInfoHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+  
+  svg {
+    color: $primary-color;
+    flex-shrink: 0;
+  }
+}
+
+.locationInfoTitle {
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $text-primary;
+  margin: 0;
+}
+
+.locationInfoAddress {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  margin-bottom: $spacing-md;
+  line-height: 1.5;
+  padding-left: 28px;
+}
+
+.locationInfoDetails {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding-left: 28px;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  
+  strong {
+    color: $text-primary;
+    font-weight: 600;
+  }
+}
+
+.sectionsTracker {
+  flex: 1;
+  background: $bg-secondary;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  padding: $spacing-md;
+}
+
+.sectionsTrackerTitle {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 $spacing-md 0;
+  padding-bottom: $spacing-sm;
+  border-bottom: 1px solid $border-color;
+}
+
+.sectionsList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.sectionNavItem {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+  padding: $spacing-sm $spacing-md;
+  cursor: pointer;
+  transition: all $transition-fast;
+  border-left: 3px solid transparent;
+
+  &:hover {
+    border-left-color: rgba($primary-color, 0.3);
+    background: rgba($primary-color, 0.02);
+  }
+
+  &.active {
+    border-left-color: $primary-color;
+    background: rgba($primary-color, 0.05);
+
+    .sectionNavIcon {
+      background: $primary-color;
+      color: white;
+    }
+
+    .sectionNavLabel {
+      color: $primary-color;
+      font-weight: 600;
+    }
+  }
+
+  &.completed {
+    .sectionNavIcon {
+      background: $success-color;
+      color: white;
+    }
+  }
+
+  &.pending {
+    opacity: 0.7;
+  }
+}
+
+.sectionNavIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: $border-color;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all $transition-fast;
+  font-weight: 600;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.sectionNumber {
+  font-weight: 600;
+  font-size: $font-size-sm;
+}
+
+.sectionNavContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.sectionNavLabel {
+  font-size: $font-size-base;
+  font-weight: 500;
+  color: $text-primary;
+  transition: color $transition-fast;
+}
+
+.sectionNavDescription {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  line-height: 1.4;
+}
+
+.locationTracker {
+  background: white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid $border-color;
+  transition: all $transition-fast;
+
+  &.activeLocation {
+    border: 2px solid $primary-color;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: rgba($primary-color, 0.02);
+  }
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.locationHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-md;
+  border-bottom: 2px solid $border-color;
+}
+
+.locationIcon {
+  color: $primary-color;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: rgba($primary-color, 0.1);
+  border-radius: $border-radius;
+}
+
+.locationInfo {
+  flex: 1;
+
+  h3 {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 $spacing-xs 0;
+  }
+
+  .locationAddress {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.locationSteps {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+}
+
+.locationStep {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $border-radius;
+  background: $bg-secondary;
+  border: 2px solid $border-color;
+  cursor: pointer;
+  transition: all $transition-fast;
+  flex: 1;
+  min-width: 150px;
+  justify-content: center;
+
+  &.active {
+    background: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .stepIndicator {
+      background: $primary-color;
+      color: white;
+    }
+  }
+
+  &.completed {
+    background: rgba($success-color, 0.1);
+    border-color: $success-color;
+
+    .stepIndicator {
+      background: $success-color;
+      color: white;
+    }
+  }
+
+  &.pending {
+    opacity: 0.7;
+  }
+
+  &:hover:not(.active) {
+    background: rgba($primary-color, 0.05);
+    border-color: rgba($primary-color, 0.3);
+  }
+}
+
+.stepIndicator {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: $border-color;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  transition: all $transition-fast;
+  flex-shrink: 0;
+}
+
+.stepLabel {
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $text-primary;
+}
+
+.stepConnector {
+  width: 40px;
+  height: 2px;
+  background: $border-color;
+  flex-shrink: 0;
+}
+
+.progressStep {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border-radius: $border-radius;
+  transition: all $transition-fast;
+  box-shadow: $shadow-sm;
+  background: white;
+  border: 1px solid $border-color;
+
+  &.active {
+    background-color: rgba($primary-color, 0.1);
+    border: 2px solid $primary-color;
+    box-shadow: $shadow-md;
+
+    .stepNumber {
+      background-color: $primary-color;
+      color: white;
+      box-shadow: $shadow-sm;
+    }
+  }
+
+  &.completed {
+    box-shadow: $shadow-sm;
+
+    .stepNumber {
+      background-color: $success-color;
+      color: white;
+      box-shadow: $shadow-sm;
+    }
+  }
+
+  &.pending {
+    opacity: 0.6;
+    box-shadow: $shadow-sm;
+
+    .stepNumber {
+      background-color: $bg-secondary;
+      color: $text-secondary;
+    }
+  }
+
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+}
+
+.stepNumber {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: $font-size-sm;
+  flex-shrink: 0;
+  transition: all $transition-fast;
+  box-shadow: $shadow-sm;
+}
+
+.stepContent {
+  flex: 1;
+}
+
+.stepLabel {
+  font-weight: 600;
+  font-size: $font-size-base;
+  color: $text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.stepDescription {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.formSection {
+  background: white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-2xl;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid $border-color;
+}
+
+.formContentWrapper {
+  margin-top: $spacing-xl;
+}
+
+.sectionHeader {
+  margin-bottom: $spacing-xl;
+  padding: $spacing-lg;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.9));
+  border-radius: $border-radius;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  h2 {
+    font-size: $font-size-xl;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $spacing-sm;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  p {
+    font-size: $font-size-base;
+    color: $text-secondary;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
+  }
+}
+
+.progressTracker {
+  background: white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-xl;
+  box-shadow: $shadow-md;
+  border: 1px solid $border-color;
+}
+
+.progressInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.sectionCounter {
+  font-weight: 600;
+  color: $primary-color;
+}
+
+.sectionName {
+  color: $text-primary;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background-color: $bg-secondary;
+  border-radius: $border-radius;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, $primary-color 0%, $primary-dark 100%);
+  transition: width $transition-base;
+}
+
+.stickyBar {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  border-top: 2px solid $border-color;
+  padding: $spacing-lg;
+  margin-top: $spacing-2xl;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.stickyBarContent {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stickyBarActions {
+  display: flex;
+  gap: $spacing-md;
+  align-items: center;
+}
+
+.stickyBar button {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-width: 150px;
+  justify-content: center;
+  padding: $spacing-md $spacing-lg;
+}
+

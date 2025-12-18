@@ -46,6 +46,26 @@ import {
   DELETE_ROLE,
 } from '../actions/roleActions';
 
+// Quotes
+import {
+  handleGetQuotes,
+  handleGetQuote,
+  handleCreateQuote,
+  handleUpdateQuoteSection,
+  handleAutoSaveQuoteSection,
+  handleDeleteQuote,
+  handleSubmitQuote,
+} from '../handlers/quoteHandler';
+import {
+  GET_QUOTES,
+  GET_QUOTE,
+  CREATE_QUOTE,
+  UPDATE_QUOTE_SECTION,
+  AUTO_SAVE_QUOTE_SECTION,
+  DELETE_QUOTE,
+  SUBMIT_QUOTE,
+} from '../actions/quoteActions';
+
 export function* watcherSaga() {
   yield all([
     // Auth
@@ -67,6 +87,15 @@ export function* watcherSaga() {
     takeLatest(CREATE_ROLE, handleCreateRole),
     takeLatest(UPDATE_ROLE, handleUpdateRole),
     takeLatest(DELETE_ROLE, handleDeleteRole),
+
+    // Quotes
+    takeLatest(GET_QUOTES, handleGetQuotes),
+    takeLatest(GET_QUOTE, handleGetQuote),
+    takeLatest(CREATE_QUOTE, handleCreateQuote),
+    takeLatest(UPDATE_QUOTE_SECTION, handleUpdateQuoteSection),
+    takeLatest(AUTO_SAVE_QUOTE_SECTION, handleAutoSaveQuoteSection),
+    takeLatest(DELETE_QUOTE, handleDeleteQuote),
+    takeLatest(SUBMIT_QUOTE, handleSubmitQuote),
   ]);
 }
 

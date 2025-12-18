@@ -158,6 +158,27 @@
   color: $primary-color;
 }
 
+.progressBar {
+  width: 100px;
+  height: 24px;
+  background-color: $bg-secondary;
+  border-radius: $border-radius;
+  overflow: hidden;
+  position: relative;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: $primary-color;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $text-white;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  transition: width $transition-base;
+}
+
 .actions {
   display: flex;
   gap: $spacing-sm;

@@ -23,31 +23,31 @@
           "id": "dashboard",
           "name": "Dashboard",
           "icon": "MdDashboard",
-          "permissions": ["View", "Add", "Edit", "Delete", "Approve"]
+          "permissions": ["CREATE", "READ", "UPDATE", "DELETE", "APPROVE"]
         },
         {
           "id": "user-management",
           "name": "User Management",
           "icon": "MdPeople",
-          "permissions": ["View", "Add", "Edit", "Delete", "Approve"]
+          "permissions": ["CREATE", "READ", "UPDATE", "DELETE", "APPROVE"]
         },
         {
           "id": "roles-permissions",
           "name": "Roles & Permissions",
           "icon": "MdSecurity",
-          "permissions": ["View", "Add", "Edit", "Delete", "Approve"]
+          "permissions": ["CREATE", "READ", "UPDATE", "DELETE", "APPROVE"]
         },
         {
           "id": "settings",
           "name": "Settings",
           "icon": "MdSettings",
-          "permissions": ["View", "Add", "Edit", "Delete", "Approve"]
+          "permissions": ["CREATE", "READ", "UPDATE", "DELETE", "APPROVE"]
         },
         {
           "id": "analytics",
           "name": "Analytics",
           "icon": "MdBarChart",
-          "permissions": ["View", "Add", "Edit", "Delete", "Approve"]
+          "permissions": ["CREATE", "READ", "UPDATE", "DELETE", "APPROVE"]
         }
       ]
     },

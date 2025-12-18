@@ -1,18 +1,46 @@
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
+import { useDispatch, useSelector } from 'react-redux';
 import { MdSecurity } from 'react-icons/md';
 import { FaCheckCircle } from 'react-icons/fa';
 import CommonForm from '../components/Common/CommonForm';
 import formsConfig from '../config/forms.json';
+import { userLogin } from '../store/actions/authActions';
 import styles from '../styles/Login.module.scss';
 
 export default function Login() {
   const router = useRouter();
-
-  const handleSubmit = (formData) => {
-    console.log('Login data:', formData);
-    // Handle login logic here
-    router.push('/dashboard');
+  const dispatch = useDispatch();
+  const { isAuthenticated, error } = useSelector((state) => state.auth);
+  const [formData, setFormData] = useState({});
+  console.log('isAuthenticated',isAuthenticated)
+  const handleChangeInput = (name, value) => {
+    setFormData(prev => ({ ...prev, [name]: value }));
   };
+
+  const handleChangeSelect = (name, value) => {
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleChangeCheckbox = (name, checked) => {
+    setFormData(prev => ({ ...prev, [name]: checked }));
+  };
+
+  const handleSubmit = (data) => {
+    // Dispatch login action with credentials (email and password)
+    const credentials = {
+      email: data.email,
+      password: data.password,
+    };
+    dispatch(userLogin(credentials));
+  };
+
+  // Redirect to dashboard on successful login
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.push('/dashboard');
+    }
+  }, [isAuthenticated, router]);
 
   return (
     <div className={styles.loginContainer}>
@@ -44,9 +72,18 @@ export default function Login() {
 
       <div className={styles.loginRight}>
         <div className={styles.formWrapper}>
+          {error && (
+            <div className="alert alert-danger" role="alert">
+              {error}
+            </div>
+          )}
           <CommonForm 
             config={formsConfig.login} 
             onSubmit={handleSubmit}
+            formData={formData}
+            handleChangeInput={handleChangeInput}
+            handleChangeSelect={handleChangeSelect}
+            handleChangeCheckbox={handleChangeCheckbox}
           />
         </div>
       </div>

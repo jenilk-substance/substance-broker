@@ -1,0 +1,356 @@
+{
+  "coverage_request": {
+    "title": "Coverage Request",
+    "subtitle": "Specify the coverage lines and limits requested for this quote.",
+    "fields": [
+      {
+        "name": "coverages_requested",
+        "label": "Property Coverages Requested",
+        "type": "multiSelect",
+        "options": [
+          "Building",
+          "Contents/Stock",
+          "Business Interruption",
+          "Extra Expense",
+          "Inland Marine",
+          "Warehouseman's Legal"
+        ],
+        "required": true,
+        "col": 12
+      },
+      {
+        "name": "deductibles_by_peril",
+        "label": "Deductibles by Peril",
+        "type": "dynamicList",
+        "itemLabel": "Peril",
+        "fields": [
+          { "name": "peril_type", "label": "Peril Type", "type": "text", "required": true },
+          { "name": "deductible", "label": "Deductible", "type": "text", "required": true }
+        ],
+        "col": 12
+      },
+      {
+        "name": "coverage_basis",
+        "label": "Coverage Basis",
+        "type": "select",
+        "options": [
+          { "value": "replacement_cost", "label": "Replacement Cost" },
+          { "value": "actual_cash_value", "label": "Actual Cash Value" },
+          { "value": "functional_rc", "label": "Functional RC" }
+        ],
+        "required": true,
+        "col": 6
+      },
+      {
+        "name": "sublimits_optional_coverages",
+        "label": "Sublimits / Optional Coverages",
+        "type": "textarea",
+        "placeholder": "E.g., Debris Removal ₹10L, TRIA included",
+        "col": 12
+      },
+      {
+        "name": "expiring_carrier_terms",
+        "label": "Expiring Carrier and Program Terms",
+        "type": "text",
+        "placeholder": "E.g., ABC Insurance, ₹8Cr limit",
+        "col": 6
+      },
+      {
+        "name": "reason_for_remarketing",
+        "label": "Reason for Remarketing",
+        "type": "textarea",
+        "placeholder": "E.g., Looking for better coverage or pricing",
+        "col": 12
+      },
+      {
+        "name": "five_year_loss_history",
+        "label": "Five-Year Loss History",
+        "type": "file",
+        "allowedTypes": ["pdf", "xls", "xlsx"],
+        "placeholder": "Upload loss schedule if available",
+        "col": 12
+      }
+    ]
+  },
+  "underwriting_info": {
+    "title": "Underwriting Information",
+    "subtitle": "Provide property and risk details for underwriting evaluation.",
+    "fields": [
+      {
+        "name": "warehouse_locations",
+        "label": "Warehouse Locations",
+        "type": "arrayGroup",
+        "itemLabel": "Warehouse",
+        "fields": [
+          {
+            "name": "address",
+            "label": "Full Address",
+            "type": "addressAutocomplete",
+            "required": true,
+            "col": 12
+          },
+          {
+            "name": "description",
+            "label": "Description",
+            "type": "textarea",
+            "col": 12
+          },
+          {
+            "name": "location_lat",
+            "type": "hidden"
+          },
+          {
+            "name": "location_lng",
+            "type": "hidden"
+          }
+        ],
+        "col": 12
+      },
+      {
+        "name": "construction_type",
+        "label": "Construction Type",
+        "type": "select",
+        "options": [
+          { "value": "frame", "label": "Frame" },
+          { "value": "joisted_masonry", "label": "Joisted Masonry" },
+          { "value": "non_combustible", "label": "Non-Combustible" },
+          { "value": "fire_resistive", "label": "Fire-Resistive" },
+          { "value": "tilt_up", "label": "Tilt-Up" },
+          { "value": "steel_frame", "label": "Steel Frame" }
+        ],
+        "col": 6
+      },
+      {
+        "name": "year_built",
+        "label": "Year Built / Major Renovations",
+        "type": "text",
+        "col": 6
+      },
+      {
+        "name": "roof_details",
+        "label": "Roof Details",
+        "type": "textarea",
+        "placeholder": "Type, deck material, covering, wind rating, warranty details",
+        "col": 12
+      },
+      {
+        "name": "wall_and_insulation",
+        "label": "Wall and Insulation Materials",
+        "type": "textarea",
+        "col": 12
+      },
+      {
+        "name": "dimensions",
+        "label": "Dimensions (Clear Height, Volume, Sq Ft)",
+        "type": "text",
+        "col": 6
+      },
+      {
+        "name": "sprinkler_protection",
+        "label": "Sprinkler Protection",
+        "type": "select",
+        "options": [
+          { "value": "nfpa_13", "label": "NFPA 13" },
+          { "value": "nfpa_13r", "label": "NFPA 13R" },
+          { "value": "partial", "label": "Partial" },
+          { "value": "none", "label": "None" }
+        ],
+        "col": 6
+      },
+      {
+        "name": "fire_detection",
+        "label": "Fire Detection, Alarm & Monitoring",
+        "type": "textarea",
+        "col": 12
+      },
+      {
+        "name": "security_controls",
+        "label": "Security Controls",
+        "type": "multiSelect",
+        "options": [
+          "CCTV",
+          "Fencing",
+          "Guards",
+          "Access Control",
+          "LiDAR Perimeter Scanning"
+        ],
+        "col": 12
+      },
+      {
+        "name": "commodity_types",
+        "label": "Commodity Types Stored & Average/Max Values",
+        "type": "textarea",
+        "col": 12
+      },
+      {
+        "name": "storage_type",
+        "label": "Storage Type (Rack vs Bulk, Pallet Height, Density)",
+        "type": "textarea",
+        "col": 12
+      },
+      {
+        "name": "has_hazardous_materials",
+        "label": "Temperature-Controlled or Hazardous Materials",
+        "type": "boolean",
+        "col": 12
+      },
+      {
+        "name": "hazard_description",
+        "label": "Hazard Description",
+        "type": "textarea",
+        "placeholder": "Please describe any hazardous materials",
+        "col": 12,
+        "conditional": {
+          "field": "has_hazardous_materials",
+          "value": true,
+          "operator": "equals"
+        }
+      },
+      {
+        "name": "utilities_power_redundancy",
+        "label": "Utilities & Power Redundancy",
+        "type": "textarea",
+        "col": 12
+      },
+      {
+        "name": "automation_level",
+        "label": "Automation Level (Robotics, IoT, etc.)",
+        "type": "text",
+        "col": 6
+      },
+      {
+        "name": "shift_info",
+        "label": "Number of Shifts & Employees per Shift",
+        "type": "text",
+        "col": 6
+      },
+      {
+        "name": "cat_exposures",
+        "label": "CAT Exposures",
+        "type": "multiSelect",
+        "options": [
+          "Flood",
+          "Wind",
+          "Earthquake",
+          "Wildfire",
+          "Hail"
+        ],
+        "col": 12
+      },
+      {
+        "name": "cat_protections",
+        "label": "CAT Protections",
+        "type": "textarea",
+        "col": 12
+      },
+      {
+        "name": "business_interruption",
+        "label": "Business Interruption (Values, Indemnity, Waiting Period)",
+        "type": "textarea",
+        "col": 12
+      },
+      {
+        "name": "dependencies",
+        "label": "Supplier / Customer Dependencies",
+        "type": "textarea",
+        "col": 12
+      },
+      {
+        "name": "alternate_sites",
+        "label": "Alternate Sites for Continuity",
+        "type": "textarea",
+        "col": 12
+      },
+      {
+        "name": "inland_marine_exposure",
+        "label": "Inland Marine Exposure",
+        "type": "textarea",
+        "col": 12,
+        "conditional": {
+          "field": "coverages_requested",
+          "value": "Inland Marine",
+          "operator": "includes"
+        }
+      }
+    ]
+  },
+  "liability_coverage_request": {
+    "title": "Liability Coverage Request",
+    "subtitle": "Specify the liability coverage lines and limits requested for this quote.",
+    "fields": [
+      {
+        "name": "liability_coverages_requested",
+        "label": "Liability Coverages Requested",
+        "type": "multiSelect",
+        "options": [
+          "General Liability",
+          "Warehouse Legal Liability"
+        ],
+        "required": true,
+        "col": 12
+      },
+      {
+        "name": "general_liability_limits",
+        "label": "General Liability Limits",
+        "type": "dynamicList",
+        "itemLabel": "Limit",
+        "fields": [
+          { "name": "limit_type", "label": "Limit Type", "type": "text", "required": true },
+          { "name": "limit_amount", "label": "Limit Amount", "type": "text", "required": true }
+        ],
+        "col": 12
+      },
+      {
+        "name": "warehouse_legal_liability_limits",
+        "label": "Warehouse Legal Liability Limits",
+        "type": "dynamicList",
+        "itemLabel": "Limit",
+        "fields": [
+          { "name": "limit_type", "label": "Limit Type", "type": "text", "required": true },
+          { "name": "limit_amount", "label": "Limit Amount", "type": "text", "required": true }
+        ],
+        "col": 12
+      },
+      {
+        "name": "deductibles",
+        "label": "Deductibles",
+        "type": "dynamicList",
+        "itemLabel": "Deductible",
+        "fields": [
+          { "name": "deductible_type", "label": "Deductible Type", "type": "text", "required": true },
+          { "name": "deductible_amount", "label": "Deductible Amount", "type": "text", "required": true }
+        ],
+        "col": 12
+      },
+      {
+        "name": "sublimits_optional_coverages",
+        "label": "Sublimits / Optional Coverages",
+        "type": "textarea",
+        "placeholder": "E.g., Products Liability, Completed Operations",
+        "col": 12
+      },
+      {
+        "name": "expiring_carrier_terms",
+        "label": "Expiring Carrier and Program Terms",
+        "type": "text",
+        "placeholder": "E.g., ABC Insurance, $1M/$2M limit",
+        "col": 6
+      },
+      {
+        "name": "reason_for_remarketing",
+        "label": "Reason for Remarketing",
+        "type": "textarea",
+        "placeholder": "E.g., Looking for better coverage or pricing",
+        "col": 12
+      },
+      {
+        "name": "five_year_loss_history",
+        "label": "Five-Year Loss History",
+        "type": "file",
+        "allowedTypes": ["pdf", "xls", "xlsx"],
+        "placeholder": "Upload loss schedule if available",
+        "col": 12
+      }
+    ]
+  }
+}

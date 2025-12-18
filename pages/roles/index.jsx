@@ -1,60 +1,64 @@
-import { useState } from 'react';
+import { useEffect, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 import DataTable from '../../components/Common/DataTable';
 import tablesConfig from '../../config/tables.json';
+import { getRoles, deleteRole } from '../../store/actions/roleActions';
 
 export default function Roles() {
-  const [roles] = useState([
-    {
-      id: 1,
-      name: 'Admin',
-      description: 'Full system access with all permissions',
-      permissions: 25,
-      users: 5,
-      createdAt: '2024-01-10'
-    },
-    {
-      id: 2,
-      name: 'Manager',
-      description: 'Can manage users and view reports',
-      permissions: 18,
-      users: 12,
-      createdAt: '2024-01-12'
-    },
-    {
-      id: 3,
-      name: 'Editor',
-      description: 'Can create and edit content',
-      permissions: 10,
-      users: 25,
-      createdAt: '2024-01-15'
-    },
-    {
-      id: 4,
-      name: 'Viewer',
-      description: 'Read-only access to content',
-      permissions: 5,
-      users: 50,
-      createdAt: '2024-01-20'
-    }
-  ]);
+  const dispatch = useDispatch();
+  const router = useRouter();
+  const { roles, loading } = useSelector((state) => state.role);
+
+  // Fetch roles on mount
+  useEffect(() => {
+    dispatch(getRoles());
+  }, [dispatch]);
+
+  // Transform API data to match table format
+  const transformedRoles = useMemo(() => {
+    if (!roles || !Array.isArray(roles)) return [];
+    
+    return roles.map((role) => ({
+      id: role.id,
+      name: role.name,
+      description: role.description || 'N/A',
+      permissions: role.permissions?.length || 0,
+      users: role.userCount || 0, // Assuming API provides userCount
+      createdAt: role.createdAt,
+    }));
+  }, [roles]);
 
   const handleEdit = (role) => {
-    console.log('Edit role:', role);
+    router.push(`/roles/edit/${role.id}`);
   };
 
   const handleDelete = (role) => {
-    console.log('Delete role:', role);
+    if (window.confirm(`Are you sure you want to delete ${role.name}?`)) {
+      dispatch(deleteRole(role.id));
+      // Refresh roles list after delete
+      setTimeout(() => {
+        dispatch(getRoles());
+      }, 500);
+    }
   };
 
   return (
     <div>
       <DataTable
         config={tablesConfig.roles}
-        data={roles}
+        data={transformedRoles}
         onEdit={handleEdit}
         onDelete={handleDelete}
+        loading={loading}
       />
     </div>
   );
 }
+
+// Define required permission for this page
+Roles.pagePermission = {
+  module: 'roles',
+  permission: 'READ'
+};
 

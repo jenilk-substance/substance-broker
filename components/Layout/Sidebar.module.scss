@@ -12,6 +12,11 @@
   top: 0;
   overflow-y: auto;
   z-index: 100;
+  transition: transform $transition-fast;
+  
+  &.closed {
+    transform: translateX(-100%);
+  }
 }
 
 .logo {
@@ -21,6 +26,7 @@
   gap: $spacing-md;
   border-bottom: 1px solid $border-color;
   background-color: $bg-primary;
+  position: relative;
 
   .logoIcon {
     width: 48px;
@@ -34,6 +40,8 @@
   }
 
   .logoText {
+    flex: 1;
+    
     h4 {
       font-size: $font-size-lg;
       font-weight: 700;
@@ -44,6 +52,32 @@
     span {
       font-size: $font-size-sm;
       color: $text-secondary;
+    }
+  }
+
+  .closeButton {
+    position: absolute;
+    top: $spacing-md;
+    right: $spacing-md;
+    background: none;
+    border: none;
+    color: $text-secondary;
+    cursor: pointer;
+    padding: $spacing-xs;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $border-radius;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: $bg-secondary;
+      color: $text-primary;
+    }
+
+    &:focus {
+      outline: 2px solid $primary-color;
+      outline-offset: 2px;
     }
   }
 }

@@ -5,6 +5,8 @@ import store from '../store/store';
 import Layout from '../components/Layout/Layout';
 import Toast from '../components/Common/Toast';
 import Loader from '../components/Common/Loader';
+import AuthWrapper from '../components/Common/AuthWrapper';
+import PermissionWrapper from '../components/Common/PermissionWrapper';
 import '../styles/globals.scss';
 
 export default function App({ Component, pageProps }) {
@@ -21,15 +23,19 @@ export default function App({ Component, pageProps }) {
 
   return (
     <Provider store={storeRef.current}>
-      <Toast />
-      <Loader />
-      {isNoLayout ? (
-        <Component {...pageProps} />
-      ) : (
-        <Layout>
-          <Component {...pageProps} />
-        </Layout>
-      )}
+      <AuthWrapper>
+        <PermissionWrapper Component={Component} pageProps={pageProps}>
+          <Toast />
+          <Loader />
+          {isNoLayout ? (
+            <Component {...pageProps} />
+          ) : (
+            <Layout>
+              <Component {...pageProps} />
+            </Layout>
+          )}
+        </PermissionWrapper>
+      </AuthWrapper>
     </Provider>
   );
 }

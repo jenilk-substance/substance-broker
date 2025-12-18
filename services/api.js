@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -64,6 +64,7 @@ export const apiGet = async (url, params = {}) => {
 export const apiPost = async (url, data = {}) => {
   try {
     const response = await api.post(url, data);
+    console.log('response', response)
     return response;
   } catch (error) {
     throw error;

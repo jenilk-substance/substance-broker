@@ -1,10 +1,12 @@
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+import { useSelector } from 'react-redux';
 import * as MdIcons from 'react-icons/md';
 import styles from './Sidebar.module.scss';
 
-const Sidebar = ({ modules = [], logo = 'AdminPanel', subtitle = 'Role Management' }) => {
+const Sidebar = ({ modules = [], logo = 'AdminPanel', subtitle = 'Role Management', isOpen = true, onClose }) => {
   const router = useRouter();
+  const { user } = useSelector((state) => state.auth);
 
   const getIcon = (iconName) => {
     const Icon = MdIcons[iconName];
@@ -15,12 +17,34 @@ const Sidebar = ({ modules = [], logo = 'AdminPanel', subtitle = 'Role Managemen
     return router.pathname === path || router.pathname.startsWith(path + '/');
   };
 
+  // Check if user has permission for a module
+  const hasModulePermission = (moduleId) => {
+    // If no user, show nothing (or all if you want public access)
+    if (!user) return false;
+    
+    const userPermissions = user?.role?.permissions || [];
+    
+    // Check if user has at least READ permission for this module
+    return userPermissions.some(
+      (perm) => perm.module === moduleId && perm.permissionType === 'READ'
+    );
+  };
+
+  // Filter modules by permissions
+  const filteredModules = modules.filter(module => {
+    // Always show dashboard
+    if (module.id === 'dashboard') return true;
+    
+    // Check permission for other modules
+    return hasModulePermission(module.id);
+  });
+
   // Group modules by section
-  const mainModules = modules.filter(m => m.section === 'main');
-  const adminModules = modules.filter(m => m.section === 'admin');
+  const mainModules = filteredModules.filter(m => m.section === 'main');
+  const adminModules = filteredModules.filter(m => m.section === 'admin');
 
   return (
-    <aside className={styles.sidebar}>
+    <aside className={`${styles.sidebar} ${!isOpen ? styles.closed : ''}`}>
       <div className={styles.logo}>
         <div className={styles.logoIcon}>
           <MdIcons.MdSecurity size={24} />
@@ -29,6 +53,15 @@ const Sidebar = ({ modules = [], logo = 'AdminPanel', subtitle = 'Role Managemen
           <h4>{logo}</h4>
           <span>{subtitle}</span>
         </div>
+        {onClose && (
+          <button 
+            className={styles.closeButton}
+            onClick={onClose}
+            aria-label="Close sidebar"
+          >
+            <MdIcons.MdArrowBack size={20} />
+          </button>
+        )}
       </div>
 
       <nav className={styles.nav}>

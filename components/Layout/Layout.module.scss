@@ -4,6 +4,22 @@
   display: flex;
   min-height: 100vh;
   background-color: $bg-secondary;
+  position: relative;
+}
+
+.sidebarOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 99;
+  display: block;
+
+  @media (min-width: 1024px) {
+    display: none;
+  }
 }
 
 .mainContent {
@@ -11,6 +27,15 @@
   margin-left: $sidebar-width;
   display: flex;
   flex-direction: column;
+  transition: margin-left $transition-fast;
+
+  &.sidebarClosed {
+    margin-left: 0;
+  }
+
+  @media (max-width: 1023px) {
+    margin-left: 0;
+  }
 }
 
 .content {

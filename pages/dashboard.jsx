@@ -154,3 +154,9 @@ export default function Dashboard() {
   );
 }
 
+// Define required permission for this page
+Dashboard.pagePermission = {
+  module: 'dashboard',
+  permission: 'READ'
+};
+

@@ -4,17 +4,88 @@
   background-color: $bg-primary;
   border-radius: $border-radius-lg;
   padding: $spacing-2xl;
-  box-shadow: $shadow-md;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  // Add shadows to headings
+  :global(h1),
+  :global(h2),
+  :global(h3),
+  :global(h4),
+  :global(h5),
+  :global(h6) {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  // Add box shadows to form field containers (reduced)
+  :global(.mb-3) {
+    padding: $spacing-md;
+    background: $bg-primary;
+    border-radius: $border-radius;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    margin-bottom: $spacing-lg !important;
+    transition: all $transition-fast;
+
+    &:hover {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: $text-primary;
+      margin-bottom: $spacing-sm;
+    }
+  }
+
+  // Add box shadows to form inputs with higher specificity (reduced)
+  :global(.form-control),
+  :global(.form-select) {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    border: 1px solid $border-color !important;
+    transition: all $transition-fast;
+    background-color: $bg-primary;
+
+    &:focus {
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12) !important;
+      border-color: $primary-color !important;
+      outline: none;
+    }
+
+    &:hover:not(:focus) {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+    }
+  }
+
+  :global(textarea.form-control) {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    border: 1px solid $border-color !important;
+    transition: all $transition-fast;
+    background-color: $bg-primary;
+
+    &:focus {
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12) !important;
+      border-color: $primary-color !important;
+      outline: none;
+    }
+
+    &:hover:not(:focus) {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+    }
+  }
 }
 
 .formHeader {
   margin-bottom: $spacing-xl;
+  padding: $spacing-lg;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.9));
+  border-radius: $border-radius;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 
   h2 {
     font-size: $font-size-2xl;
     font-weight: 700;
     color: $text-primary;
     margin-bottom: $spacing-sm;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   }
 
   p {
@@ -193,5 +264,74 @@
   gap: $spacing-md;
   margin-top: $spacing-xl;
   justify-content: flex-end;
+}
+
+.booleanGroup {
+  display: flex;
+  gap: $spacing-md;
+  padding: $spacing-sm;
+  background: $bg-secondary;
+  border-radius: $border-radius;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  button {
+    flex: 1;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    transition: all $transition-fast;
+
+    &:hover {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04) !important;
+      transform: translateY(0);
+    }
+  }
+}
+
+.multiSelectContainer {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  background: $bg-primary;
+  border-radius: $border-radius;
+  border: 1px solid $border-color;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: all $transition-fast;
+
+  &:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+  }
+}
+
+.multiSelectOption {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+
+  label {
+    margin: 0;
+    cursor: pointer;
+    font-weight: 400;
+  }
+}
+
+.fileInfo {
+  margin-top: $spacing-sm;
+  padding: $spacing-sm;
+  background: $bg-secondary;
+  border-radius: $border-radius;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  box-shadow: $shadow-sm;
 }
 

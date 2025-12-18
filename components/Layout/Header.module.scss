@@ -19,6 +19,31 @@
 
 .headerLeft {
   flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.menuButton {
+  background: none;
+  border: none;
+  color: $text-secondary;
+  cursor: pointer;
+  padding: $spacing-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $border-radius;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $bg-secondary;
+    color: $text-primary;
+  }
+
+  &:focus {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+  }
 }
 
 .headerRight {
@@ -64,9 +89,18 @@
   padding: $spacing-sm $spacing-md;
   border-radius: $border-radius;
   transition: background-color $transition-fast;
+  position: relative;
 
   &:hover {
     background-color: $bg-secondary;
+  }
+
+  .dropdownIcon {
+    transition: transform $transition-fast;
+    
+    &.rotated {
+      transform: rotate(180deg);
+    }
   }
 }
 
@@ -98,5 +132,53 @@
   justify-content: center;
   font-weight: 600;
   font-size: $font-size-lg;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background-color: $bg-primary;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 180px;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.dropdownItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border: none;
+  background: none;
+  color: $text-primary;
+  font-size: $font-size-base;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+  text-align: left;
+
+  &:hover {
+    background-color: $bg-secondary;
+    color: $danger-color;
+  }
+
+  svg {
+    color: $text-secondary;
+  }
+
+  &:hover svg {
+    color: $danger-color;
+  }
 }
 

@@ -61,6 +61,8 @@ const authReducer = (state = initialState, action) => {
         loading: false,
         error: action.payload,
         isAuthenticated: false,
+        user: null,
+        token: null,
       };
 
     default:

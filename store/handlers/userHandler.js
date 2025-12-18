@@ -48,8 +48,21 @@ export function* handleGetUsers(action) {
 
     const response = yield call(getUsersApi, action?.payload ?? {});
 
-    if (response) {
-      yield put({ type: 'SET_USERS', payload: response });
+    // Handle response format: { success: true, data: { users: [...] } }
+    let usersData = null;
+    if (response && response.success && response.data) {
+      usersData = response.data.users || response.data;
+      console.log('usersData', usersData)
+    } else if (response && response.users) {
+      usersData = response.users;
+    } else if (Array.isArray(response)) {
+      usersData = response;
+    } else {
+      usersData = response;
+    }
+
+    if (usersData) {
+      yield put({ type: 'SET_USERS', payload: usersData });
     }
 
     yield put({ type: HIDE_LOADER });
@@ -85,8 +98,18 @@ export function* handleCreateUser(action) {
 
     const response = yield call(createUserApi, action?.payload ?? {});
 
-    if (response) {
-      yield put({ type: 'CREATE_USER_SUCCESS', payload: response });
+    // Handle response format: { success: true, data: { user: {...} } }
+    let userData = null;
+    if (response && response.success && response.data) {
+      userData = response.data.user || response.data;
+    } else if (response && response.user) {
+      userData = response.user;
+    } else {
+      userData = response;
+    }
+
+    if (userData) {
+      yield put({ type: 'CREATE_USER_SUCCESS', payload: userData });
       yield put({ type: SHOW_SUCCESS_TOAST, payload: 'User created successfully' });
     }
 

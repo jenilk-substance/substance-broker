@@ -1,0 +1,156 @@
+@import '../../styles/variables.scss';
+
+.locationSelection {
+  padding: $spacing-2xl;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  
+  &.numberOfLocations {
+    max-width: 600px;
+  }
+}
+
+.header {
+  margin-bottom: $spacing-2xl;
+  padding: $spacing-xl;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95));
+  border-radius: $border-radius-lg;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+  h2 {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: $spacing-sm;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  p {
+    font-size: $font-size-base;
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.locationsList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  margin-bottom: $spacing-xl;
+}
+
+.locationCard {
+  background: white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid $border-color;
+  transition: all $transition-fast;
+  width: 100%;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  
+  // For number of locations input, make it centered
+  .mb-3 {
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.locationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-md;
+  border-bottom: 2px solid $border-color;
+}
+
+.locationTitle {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $primary-color;
+
+  svg {
+    color: $primary-color;
+  }
+}
+
+.removeButton {
+  background: none;
+  border: none;
+  color: $danger-color;
+  cursor: pointer;
+  padding: $spacing-sm;
+  display: flex;
+  align-items: center;
+  border-radius: $border-radius;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: rgba($danger-color, 0.1);
+    transform: scale(1.1);
+  }
+}
+
+.locationContent {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.addressSection {
+  width: 100%;
+}
+
+.coverageFields {
+  padding: $spacing-md;
+  background: $bg-secondary;
+  border-radius: $border-radius;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  margin-top: $spacing-md;
+}
+
+.mapPreview {
+  margin-top: $spacing-md;
+
+  h4 {
+    font-size: $font-size-base;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $spacing-sm;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: $spacing-xl;
+  padding: $spacing-lg;
+  background: $bg-secondary;
+  border-radius: $border-radius;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: $spacing-xl;
+  border-top: 2px solid $border-color;
+  margin-top: $spacing-xl;
+}
+
